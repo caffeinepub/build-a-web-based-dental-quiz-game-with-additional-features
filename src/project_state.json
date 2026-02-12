@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a website version of a dental quiz game and add additional features beyond the initial C++ console quiz.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Friendly smiling tooth mascot illustration with simple flat shading (tooth-mascot.dim_512x512.png)\n- Dental-themed hero banner with toothbrush, toothpaste, sparkles, and warm background gradient (dental-hero-banner.dim_1600x600.png)\n- Set of 4 small dental icons (toothbrush, floss, apple, shield) in consistent style (dental-icons-sprite.dim_512x128.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-responsive-web-based-dental-quiz-game-ui-that-reproduces-the-core-console-flow-start-screen-randomized-multiple-choice-questions-answer-selection-immediate-correctness-feedback-score-tracking-and-a-final-results-screen",
+      "title": "Create a responsive web-based Dental Quiz Game UI that reproduces the core console flow: start screen, randomized multiple-choice questions, answer selection, immediate correctness feedback, score tracking, and a final results screen.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-additional-quiz-features-a-visible-progress-indicator-e-g-question-2-of-5-a-per-question-timer-configurable-default-20-seconds-and-a-review-answers-mode-on-the-results-screen-showing-each-question-the-user-s-choice-and-the-correct-answer",
+      "title": "Add additional quiz features: a visible progress indicator (e.g., Question 2 of 5), a per-question timer (configurable, default 20 seconds), and a 'Review answers' mode on the results screen showing each question, the user's choice, and the correct answer.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-internet-identity-sign-in-and-associate-quiz-attempts-with-the-signed-in-user-anonymous-users-may-still-play-but-their-attempts-are-not-persisted",
+      "title": "Implement Internet Identity sign-in and associate quiz attempts with the signed-in user (anonymous users may still play, but their attempts are not persisted).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-frontend-add-pages-sections-for-a-playing-the-quiz-b-leaderboard-and-c-user-s-attempt-history-when-signed-in-using-react-query-for-data-fetching-and-caching",
+      "title": "Frontend: add pages/sections for (a) playing the quiz, (b) leaderboard, and (c) user's attempt history (when signed in), using React Query for data fetching and caching.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-visual-theme-for-the-site-colors-typography-spacing-components-suitable-for-a-friendly-dental-education-game-and-enforce-it-consistently-across-all-screens",
+      "title": "Apply a cohesive visual theme for the site (colors, typography, spacing, components) suitable for a friendly dental-education game, and enforce it consistently across all screens.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-image-assets-and-render-them-in-the-ui-as-part-of-the-theme-e-g-header-hero-and-small-decorative-elements-store-images-under-frontend-public-assets-generated-and-reference-them-directly-from-the-frontend",
+      "title": "Add generated static image assets and render them in the UI as part of the theme (e.g., header/hero and small decorative elements). Store images under frontend/public/assets/generated and reference them directly from the frontend.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a website version of the Dental Quiz Game (web-based UI instead of C++ console).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add additional features to the Dental Quiz Game (unspecified enhancements).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Backend: store and serve dental quiz questions and persist per-user quiz attempt history and a global leaderboard (top scores) using stable storage in the single Motoko actor.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Build a web-based Dental Quiz Game with additional features",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

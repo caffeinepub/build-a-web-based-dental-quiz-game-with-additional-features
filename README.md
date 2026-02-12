@@ -1,2 +1,3 @@
-# build-a-web-based-dental-quiz-game-with-additional-features
-Exported from Caffeine project: Build a web-based Dental Quiz Game with additional features
+## Build a web-based Dental Quiz Game with additional features
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

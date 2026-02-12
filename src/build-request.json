@@ -1,0 +1,159 @@
+{
+  "kind": "build_request",
+  "title": "Build a web-based Dental Quiz Game with additional features",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a responsive web-based Dental Quiz Game UI that reproduces the core console flow: start screen, randomized multiple-choice questions, answer selection, immediate correctness feedback, score tracking, and a final results screen.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "ok yoy add aditional feature and bbuild a website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can start a quiz from a landing screen",
+        "Each question displays a prompt and 4 answer options",
+        "Selecting an option locks the answer and shows correct/incorrect feedback",
+        "Questions are presented in randomized order each run",
+        "A results screen shows final score (e.g., 3/5) and a short message based on performance",
+        "UI works on mobile and desktop"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Add additional quiz features: a visible progress indicator (e.g., Question 2 of 5), a per-question timer (configurable, default 20 seconds), and a 'Review answers' mode on the results screen showing each question, the user's choice, and the correct answer.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "ok yoy add aditional feature and bbuild a website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "During quiz, UI displays current question index and total questions",
+        "If timer expires, the question is marked unanswered/incorrect and the quiz advances",
+        "Timer resets per question",
+        "After finishing, user can open a review view listing all questions with user answer and correct answer"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement Internet Identity sign-in and associate quiz attempts with the signed-in user (anonymous users may still play, but their attempts are not persisted).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "ok yoy add aditional feature and bbuild a website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can sign in and sign out using Internet Identity",
+        "When signed in, completing a quiz persists an attempt record to the backend",
+        "When not signed in, the quiz is playable but no attempt is saved"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Backend: store and serve dental quiz questions and persist per-user quiz attempt history and a global leaderboard (top scores) using stable storage in the single Motoko actor.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "ok yoy add aditional feature and bbuild a website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend provides an API to fetch the active question set for the quiz",
+        "Backend provides an API to submit a completed attempt (score, total, timestamp, optional per-question outcomes) for the signed-in principal",
+        "Backend provides an API to fetch the signed-in user's attempt history",
+        "Backend provides an API to fetch a global leaderboard (e.g., top 10 by score then fastest time)",
+        "Data survives canister upgrades using stable variables (and migration only if needed later)"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Frontend: add pages/sections for (a) playing the quiz, (b) leaderboard, and (c) user's attempt history (when signed in), using React Query for data fetching and caching.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "ok yoy add aditional feature and bbuild a website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Leaderboard page shows a ranked list with score and date/time (and time taken if available)",
+        "History page shows the signed-in user's past attempts",
+        "Data fetches are implemented via React Query and handle loading/empty/error states"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Apply a cohesive visual theme for the site (colors, typography, spacing, components) suitable for a friendly dental-education game, and enforce it consistently across all screens.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "ok yoy add aditional feature and bbuild a website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All screens share a consistent theme (palette, type scale, button styles, cards)",
+        "Design avoids default/unstyled appearance",
+        "Theme is not primarily blue/purple"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add generated static image assets and render them in the UI as part of the theme (e.g., header/hero and small decorative elements). Store images under frontend/public/assets/generated and reference them directly from the frontend.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "ok yoy add aditional feature and bbuild a website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Images exist under frontend/public/assets/generated",
+        "Frontend references the images via static paths and they appear on the landing/quiz screens",
+        "No backend routing is used to serve these images"
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (no additional backend services).",
+    "Do not edit files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or anything in frontend/src/components/ui; compose and use them instead.",
+    "Use English for all user-facing text.",
+    "Do not rely on external databases, third-party auth providers, websockets, or external cloud services."
+  ],
+  "nonGoals": [
+    "Porting or compiling the provided C++ code in the project (the quiz is reimplemented as a web app).",
+    "Adding real-time multiplayer or chat features.",
+    "Integrating external analytics, email, SMS, or push notifications.",
+    "Using any authentication method other than Internet Identity."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Friendly smiling tooth mascot illustration with simple flat shading (tooth-mascot.dim_512x512.png)",
+      "Dental-themed hero banner with toothbrush, toothpaste, sparkles, and warm background gradient (dental-hero-banner.dim_1600x600.png)",
+      "Set of 4 small dental icons (toothbrush, floss, apple, shield) in consistent style (dental-icons-sprite.dim_512x128.png)"
+    ],
+    "edits": []
+  }
+}

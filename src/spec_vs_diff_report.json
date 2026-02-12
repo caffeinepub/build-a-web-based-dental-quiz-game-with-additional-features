@@ -1,0 +1,111 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-12T03:20:29.991Z",
+  "summary": "Core quiz flow UI, timer, review mode, II login/logout wiring, and React Query-based sections (Play/Leaderboard/History) are implemented. However, several key backend persistence/storage requirements (stable storage, richer attempt data, leaderboard metadata/sorting) and some frontend acceptance criteria (progress indicator, leaderboard date/time display, generated icon sprite usage) are missing or not evidenced in the diff. The diff also introduces unrequested user profile + admin access-control/token infrastructure and a promotional footer link.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Visible progress indicator during quiz (e.g., “Question 2 of 5”).",
+      "reason": "Timer and review mode are present, but no progress indicator UI is shown in the provided quiz components; the QuizGame.tsx snippet does not display question index/total and no dedicated progress component is added.",
+      "evidence": [
+        "frontend/src/components/quiz/QuizGame.tsx (truncated)",
+        "frontend/src/components/quiz/QuestionCard.tsx",
+        "frontend/src/components/quiz/TimerBar.tsx"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Persist per-user attempt history and global leaderboard using stable storage so data survives canister upgrades.",
+      "reason": "Backend uses `var state : ?DentalQuizState = null;` and `let userProfiles = Map.empty...` without any `stable` variables or upgrade hooks shown; no evidence of stable persistence/migration.",
+      "evidence": [
+        "backend/main.mo (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Submit a completed attempt including score, total, timestamp, and optional per-question outcomes (and leaderboard tie-break such as fastest time).",
+      "reason": "Backend `recordAttempt` accepts only `score : Nat` and stores only `{ score; timestamp }`; no total, per-question outcomes, or time-taken fields are evidenced, and leaderboard stores only `(Principal, Nat)`.",
+      "evidence": [
+        "backend/main.mo (truncated)",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Leaderboard page shows ranked list with score and date/time (and time taken if available).",
+      "reason": "Leaderboard UI renders only rank, player name, and score; no timestamp/date/time or time-taken fields are displayed.",
+      "evidence": [
+        "frontend/src/components/leaderboard/LeaderboardSection.tsx (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Render the set of 4 small dental icons sprite in the UI as part of the theme.",
+      "reason": "The UI references the hero banner and tooth mascot images, but there is no evidence of referencing/using `dental-icons-sprite.dim_512x128.png` anywhere in the shown frontend code.",
+      "evidence": [
+        "frontend/src/components/quiz/LandingScreen.tsx (truncated)",
+        "frontend/src/components/layout/Header.tsx",
+        "frontend/src/components/layout/Footer.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "User profile system (name capture via dialog) and profile APIs (get/save profile) introduced.",
+      "reason": "BuildRequest focuses on quiz attempts, leaderboard, and II auth; it does not request user profiles or a mandatory profile setup flow.",
+      "evidence": [
+        "backend/main.mo (truncated)",
+        "frontend/src/components/auth/ProfileSetupDialog.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/Header.tsx"
+      ]
+    },
+    {
+      "description": "Admin/authorization framework with secret admin token initialization for access control.",
+      "reason": "BuildRequest does not request role-based access control, admin-only initialization, or secret tokens via URL/session; it only requires II authentication and persistence of attempts for signed-in users.",
+      "evidence": [
+        "backend/main.mo (truncated)",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/utils/urlParams.ts (truncated)"
+      ]
+    },
+    {
+      "description": "Promotional footer link to caffeine.ai with UTM parameters.",
+      "reason": "Not requested in the BuildRequest.",
+      "evidence": [
+        "frontend/src/components/layout/Footer.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/auth/LoginButton.tsx",
+    "frontend/src/components/auth/ProfileSetupDialog.tsx",
+    "frontend/src/components/history/HistorySection.tsx",
+    "frontend/src/components/layout/Footer.tsx",
+    "frontend/src/components/layout/Header.tsx",
+    "frontend/src/components/leaderboard/LeaderboardSection.tsx",
+    "frontend/src/components/quiz/LandingScreen.tsx",
+    "frontend/src/components/quiz/QuestionCard.tsx",
+    "frontend/src/components/quiz/QuizGame.tsx",
+    "frontend/src/components/quiz/ResultsScreen.tsx",
+    "frontend/src/components/quiz/ReviewAnswers.tsx",
+    "frontend/src/components/quiz/TimerBar.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

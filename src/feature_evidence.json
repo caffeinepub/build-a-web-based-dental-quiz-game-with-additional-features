@@ -1,0 +1,135 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-responsive-web-based-dental-quiz-game-ui-that-reproduces-the-core-console-flow-start-screen-randomized-multiple-choice-questions-answer-selection-immediate-correctness-feedback-score-tracking-and-a-final-results-screen",
+      "featureTitle": "Create a responsive web-based Dental Quiz Game UI that reproduces the core console flow: start screen, randomized multiple-choice questions, answer selection, immediate correctness feedback, score tracking, and a final results screen.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/quiz/QuestionCard.tsx",
+        "frontend/src/components/quiz/QuizGame.tsx",
+        "frontend/src/components/quiz/ResultsScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-additional-quiz-features-a-visible-progress-indicator-e-g-question-2-of-5-a-per-question-timer-configurable-default-20-seconds-and-a-review-answers-mode-on-the-results-screen-showing-each-question-the-user-s-choice-and-the-correct-answer",
+      "featureTitle": "Add additional quiz features: a visible progress indicator (e.g., Question 2 of 5), a per-question timer (configurable, default 20 seconds), and a 'Review answers' mode on the results screen showing each question, the user's choice, and the correct answer.",
+      "files": [
+        "frontend/src/components/quiz/QuizGame.tsx",
+        "frontend/src/components/quiz/ResultsScreen.tsx",
+        "frontend/src/components/quiz/ReviewAnswers.tsx",
+        "frontend/src/components/quiz/TimerBar.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-internet-identity-sign-in-and-associate-quiz-attempts-with-the-signed-in-user-anonymous-users-may-still-play-but-their-attempts-are-not-persisted",
+      "featureTitle": "Implement Internet Identity sign-in and associate quiz attempts with the signed-in user (anonymous users may still play, but their attempts are not persisted).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/LoginButton.tsx",
+        "frontend/src/components/auth/ProfileSetupDialog.tsx",
+        "frontend/src/components/layout/Header.tsx",
+        "frontend/src/components/quiz/QuizGame.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-frontend-add-pages-sections-for-a-playing-the-quiz-b-leaderboard-and-c-user-s-attempt-history-when-signed-in-using-react-query-for-data-fetching-and-caching",
+      "featureTitle": "Frontend: add pages/sections for (a) playing the quiz, (b) leaderboard, and (c) user's attempt history (when signed in), using React Query for data fetching and caching.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/history/HistorySection.tsx",
+        "frontend/src/components/leaderboard/LeaderboardSection.tsx",
+        "frontend/src/components/quiz/QuizGame.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-cohesive-visual-theme-for-the-site-colors-typography-spacing-components-suitable-for-a-friendly-dental-education-game-and-enforce-it-consistently-across-all-screens",
+      "featureTitle": "Apply a cohesive visual theme for the site (colors, typography, spacing, components) suitable for a friendly dental-education game, and enforce it consistently across all screens.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-generated-static-image-assets-and-render-them-in-the-ui-as-part-of-the-theme-e-g-header-hero-and-small-decorative-elements-store-images-under-frontend-public-assets-generated-and-reference-them-directly-from-the-frontend",
+      "featureTitle": "Add generated static image assets and render them in the UI as part of the theme (e.g., header/hero and small decorative elements). Store images under frontend/public/assets/generated and reference them directly from the frontend.",
+      "files": [
+        "frontend/src/components/quiz/LandingScreen.tsx",
+        "frontend/src/components/quiz/QuizGame.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

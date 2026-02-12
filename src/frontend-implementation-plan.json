@@ -1,0 +1,212 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Dental Quiz Game (React) — quiz play, review, II sign-in, leaderboard/history, themed UI",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement a responsive 2D game-like Dental Quiz UI flow: start, randomized questions, locked answer selection with immediate feedback, score tracking, and results screen.",
+      "acceptanceCriteria": [
+        "User can start a quiz from a landing screen",
+        "Each question displays a prompt and 4 answer options",
+        "Selecting an option locks the answer and shows correct/incorrect feedback",
+        "Questions are presented in randomized order each run",
+        "A results screen shows final score (e.g., 3/5) and a short message based on performance",
+        "UI works on mobile and desktop"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the root app shell that wires navigation between required sections (Play Quiz, Leaderboard, History), and renders the quiz flow screens (landing/start, question view, results) responsively."
+        },
+        {
+          "path": "frontend/src/components/quiz/QuizGame.tsx",
+          "operation": "create",
+          "description": "Implement the core quiz state machine (landing -> in-progress -> results) with randomized question order, 4-option MCQ rendering, answer locking, immediate correctness feedback, and score tracking."
+        },
+        {
+          "path": "frontend/src/components/quiz/QuestionCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable question presentation component that shows prompt + 4 options, and visually indicates locked state and correct/incorrect feedback. Use shadcn-ui components (e.g., Card/Button) to keep UI consistent; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/quiz/ResultsScreen.tsx",
+          "operation": "create",
+          "description": "Create the final results screen UI showing score summary and a performance-based message, and providing entry points to review mode and restarting the quiz."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Add progress indicator, per-question timer (default 20s, configurable), and results review mode listing each question with the user's answer and the correct answer.",
+      "acceptanceCriteria": [
+        "During quiz, UI displays current question index and total questions",
+        "If timer expires, the question is marked unanswered/incorrect and the quiz advances",
+        "Timer resets per question",
+        "After finishing, user can open a review view listing all questions with user answer and correct answer"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/quiz/QuizGame.tsx",
+          "operation": "modify",
+          "description": "Enhance quiz flow with: (1) progress indicator (Question X of Y), (2) per-question countdown timer with default 20s and a simple config control on the landing screen, (3) timer-expiry auto-advance behavior marking the question unanswered/incorrect, and (4) capture per-question user selections for review mode."
+        },
+        {
+          "path": "frontend/src/components/quiz/TimerBar.tsx",
+          "operation": "create",
+          "description": "Create a timer UI element (e.g., countdown text + progress bar) that resets each question and clearly communicates time remaining. Use shadcn-ui components (e.g., Progress) where appropriate; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/quiz/ReviewAnswers.tsx",
+          "operation": "create",
+          "description": "Create a review mode view for the results screen that lists each question, the user's choice (or 'Unanswered'), and the correct answer with clear visual distinction. Use shadcn-ui components (e.g., Accordion/Badge) to present a readable review list; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/quiz/ResultsScreen.tsx",
+          "operation": "modify",
+          "description": "Wire a 'Review answers' action to open the ReviewAnswers view and pass the completed attempt's per-question selections and correctness outcomes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add Internet Identity sign-in/out to associate quiz attempts with the signed-in user; allow anonymous play without persistence.",
+      "acceptanceCriteria": [
+        "User can sign in and sign out using Internet Identity",
+        "When signed in, completing a quiz persists an attempt record to the backend",
+        "When not signed in, the quiz is playable but no attempt is saved"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a login/logout button using the existing useInternetIdentity hook and React Query cache clearing guidance from the authorization component; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupDialog.tsx",
+          "operation": "create",
+          "description": "Implement first-login profile setup (ask for name once) using React Query with getCallerUserProfile/saveCallerUserProfile patterns described by the authorization component; use shadcn-ui Dialog/Form controls; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "create",
+          "description": "Create a header that shows app branding plus authentication UI (LoginButton and signed-in user's name from profile). Use shadcn-ui components as needed; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/quiz/QuizGame.tsx",
+          "operation": "modify",
+          "description": "On quiz completion, conditionally persist the attempt only when identity is present (signed-in); when anonymous, skip persistence and show a small message encouraging sign-in to save attempts."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire authentication UI into the app shell (Header + ProfileSetupDialog), ensure sign-out clears cached queries, and ensure anonymous users can still access quiz play."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add Play Quiz, Leaderboard, and User Attempt History sections using React Query for fetching/caching with loading/empty/error states.",
+      "acceptanceCriteria": [
+        "Leaderboard page shows a ranked list with score and date/time (and time taken if available)",
+        "History page shows the signed-in user's past attempts",
+        "Data fetches are implemented via React Query and handle loading/empty/error states"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/queries/quizQueries.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for quiz-related backend capabilities: fetching questions, fetching leaderboard, fetching signed-in user's history, and recording attempts. Use useActor to access the actor and gate queries on actor availability; verify the component's usage instructions before implementing (authorization component guidance for actor-dependent queries)."
+        },
+        {
+          "path": "frontend/src/components/leaderboard/LeaderboardSection.tsx",
+          "operation": "create",
+          "description": "Create a leaderboard section that uses React Query to load and display a ranked list with score and date/time (and time taken if later available), with loading/empty/error states. Use shadcn-ui Table/Card/Skeleton components as appropriate; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/history/HistorySection.tsx",
+          "operation": "create",
+          "description": "Create a signed-in user's attempt history section using React Query; show a signed-out call-to-action when not authenticated and show loading/empty/error states when authenticated. Use shadcn-ui components; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/quiz/QuizGame.tsx",
+          "operation": "modify",
+          "description": "Fetch the active question set via React Query before starting; handle loading/empty/error states and only begin quiz when questions are available."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the three required sections into the app UI (Play Quiz, Leaderboard, History) with responsive navigation (e.g., tabs/buttons) so none are orphaned."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply a cohesive friendly dental-education visual theme (not primarily blue/purple) consistently across all screens.",
+      "acceptanceCriteria": [
+        "All screens share a consistent theme (palette, type scale, button styles, cards)",
+        "Design avoids default/unstyled appearance",
+        "Theme is not primarily blue/purple"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles (Tailwind base + CSS variables) to define a warm, friendly dental theme (e.g., mint/green + coral + warm neutrals) and consistent typography/spacing; ensure the palette is not primarily blue/purple."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extensions (colors/radius/shadows/typography defaults) as needed to support the chosen non-blue/purple brand palette and consistent component styling across screens."
+        },
+        {
+          "path": "frontend/src/components/layout/AppLayout.tsx",
+          "operation": "create",
+          "description": "Create a shared layout wrapper (background, container widths, consistent spacing) used by quiz, leaderboard, and history sections to enforce theme consistency."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all sections in AppLayout and ensure consistent use of themed UI components (cards, buttons, headings) across screens. Use shadcn-ui components for consistent styling; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add generated static dental-themed image assets under frontend/public/assets/generated and render them on landing/quiz screens via static references (no backend).",
+      "acceptanceCriteria": [
+        "Images exist under frontend/public/assets/generated",
+        "Frontend references the images via static paths and they appear on the landing/quiz screens",
+        "No backend routing is used to serve these images"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/tooth-mascot.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated static image asset at frontend/public/assets/generated/tooth-mascot.dim_512x512.png for use as the tooth mascot illustration."
+        },
+        {
+          "path": "frontend/public/assets/generated/dental-hero-banner.dim_1600x600.png",
+          "operation": "create",
+          "description": "Add the generated static image asset at frontend/public/assets/generated/dental-hero-banner.dim_1600x600.png for use as the landing/hero banner."
+        },
+        {
+          "path": "frontend/public/assets/generated/dental-icons-sprite.dim_512x128.png",
+          "operation": "create",
+          "description": "Add the generated static image asset at frontend/public/assets/generated/dental-icons-sprite.dim_512x128.png for use as small decorative dental icons."
+        },
+        {
+          "path": "frontend/src/components/quiz/LandingScreen.tsx",
+          "operation": "create",
+          "description": "Create a themed landing/start screen that renders frontend/public/assets/generated/dental-hero-banner.dim_1600x600.png and frontend/public/assets/generated/tooth-mascot.dim_512x512.png as static assets, and optionally uses frontend/public/assets/generated/dental-icons-sprite.dim_512x128.png for decorations."
+        },
+        {
+          "path": "frontend/src/components/quiz/QuizGame.tsx",
+          "operation": "modify",
+          "description": "Wire LandingScreen into the quiz flow and ensure the landing/quiz UI references the static generated assets from frontend/public/assets/generated (no backend usage)."
+        }
+      ]
+    }
+  ]
+}

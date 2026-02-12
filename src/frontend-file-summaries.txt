@@ -1,0 +1,18 @@
+{
+  "frontend/src/index.css": "Global styles with warm mint/teal and coral OKLCH color system for a friendly dental theme, avoiding blue/purple defaults.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with custom dental-themed colors, soft shadows, and fade-in animations.",
+  "frontend/src/App.tsx": "Main application component with tabs for Play Quiz, Leaderboard, and History sections, plus authentication and profile setup handling.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including user profiles, quiz questions, attempts, and leaderboard data.",
+  "frontend/src/components/layout/Header.tsx": "Application header with branding, user greeting, and login/logout button.",
+  "frontend/src/components/layout/Footer.tsx": "Footer with copyright and caffeine.ai attribution link with UTM tracking.",
+  "frontend/src/components/auth/LoginButton.tsx": "Internet Identity login/logout button with loading states.",
+  "frontend/src/components/auth/ProfileSetupDialog.tsx": "Modal dialog for first-time user profile setup (name collection).",
+  "frontend/src/components/quiz/QuizGame.tsx": "Main quiz state machine managing landing, playing, and results states with question shuffling, scoring, and attempt recording.",
+  "frontend/src/components/quiz/LandingScreen.tsx": "Quiz start screen with hero banner, mascot, timer configuration, and instructions.",
+  "frontend/src/components/quiz/QuestionCard.tsx": "Question display component with four answer options, visual feedback for correct/incorrect answers.",
+  "frontend/src/components/quiz/TimerBar.tsx": "Countdown timer with progress bar that triggers auto-advance when time expires.",
+  "frontend/src/components/quiz/ResultsScreen.tsx": "Final score display with performance-based messaging, review option, and restart button.",
+  "frontend/src/components/quiz/ReviewAnswers.tsx": "Detailed review of all questions showing user's answers and correct answers with visual indicators.",
+  "frontend/src/components/leaderboard/LeaderboardSection.tsx": "Top 10 leaderboard display with rank icons, player names, and scores.",
+  "frontend/src/components/history/HistorySection.tsx": "User's quiz attempt history with dates, times, and scores, or sign-in prompt for anonymous users."
+}
